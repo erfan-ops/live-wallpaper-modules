@@ -1,0 +1,20 @@
+{
+  "fps": 60,
+  "vsync": false,
+
+  "colors": [
+    [ 1, 0, 0, 1 ],
+    [ 1, 1, 0, 1 ],
+    [ 0, 1, 0, 1 ],
+    [ 0, 1, 1, 1 ],
+    [ 0, 0, 1, 1 ],
+    [ 1, 0, 1, 1 ]
+  ],
+  "color-speed": 0.7,
+  "iteration-limit": 12,
+  "distance-interval-factor": 0.85,
+  "line-width": 4.0,
+  "background-color": [ 0, 0, 0, 1 ],
+
+  "MSAA": 4
+}

@@ -1,0 +1,77 @@
+# CMake / Visual Studio build output
+build/
+build-*/
+cmake-build-*/
+out/
+x64/
+x86/
+Debug/
+Release/
+RelWithDebInfo/
+MinSizeRel/
+CMakeFiles/
+.cmake/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+install_manifest*.txt
+compile_commands.json
+*.vcxproj
+*.vcxproj.*
+*.sln
+
+# CMake / vcpkg dependencies
+vcpkg_installed/
+_deps/
+
+# Generated compiler/linker artifacts
+*.obj
+*.o
+*.pdb
+*.ilk
+*.idb
+*.exp
+*.tlog
+*.lastbuildstate
+*.dmp
+
+# Local machine configuration
+CMakeUserPresets.json
+**/.claude/settings.local.json
+
+# IDE / editor state
+.vs/
+.vscode/
+.idea/
+.history/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.opendb
+*.ipch
+*.aps
+*.ncb
+*.opensdf
+*.sdf
+*.swp
+*.swo
+*~
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+.cache/
+__pycache__/
+
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
