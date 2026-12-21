@@ -1,0 +1,8 @@
+*.vcxproj
+/x64
+/Delaunay-Flow
+/build
+/.vscode
+
+/vcpkg_installed
+CMakeUserPresets.json

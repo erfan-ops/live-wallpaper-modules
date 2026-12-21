@@ -1,0 +1,19 @@
+{
+  "fps": 120,
+  "vsync": false,
+  "ascii": {
+    "enabled": true,
+    "matching-mode": "squared-error",
+    "matching-resolution": 10,
+    "cell-width": 12,
+    "cell-height": 20,
+    "contrast": 1.15,
+    "brightness": 0.04,
+    "color-intensity": 1.0,
+    "glyph-threshold": 0.1,
+    "glyph-gain": 1.85,
+    "sample-count": 9,
+    "background-color": [0, 0, 0, 1],
+    "character-ramp": "standard"
+  }
+}
