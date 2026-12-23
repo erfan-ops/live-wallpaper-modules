@@ -1,0 +1,44 @@
+{
+  "fps": 60,
+  "vsync": true,
+
+  "blackhole": {
+    "gravatational-lensing": true,
+    "render-black-hole": true
+  },
+
+  "camera": {
+    "mouse-control": false,
+    "camera-roll": 0.0,
+    "front-view": false,
+    "top-view": false,
+    "initial-rotation-x": 0.0,
+    "initial-rotation-y": 0.0,
+    "initial-rotation-z": 20.0,
+    "rotation-speed-x": 6.0,
+    "rotation-speed-y": 0.0,
+    "rotation-speed-z": 0.0
+  },
+
+  "adisk": {
+    "enabled": true,
+    "particle": true,
+    "density-v": 2.0,
+    "density-h": 4.0,
+    "height": 0.55,
+    "lit": 0.25,
+    "noise-lod": 5.0,
+    "noise-scale": 0.8,
+    "speed": 0.5
+  },
+
+  "bloom": {
+    "iterations": 8,
+    "strength": 0.1
+  },
+
+  "tonemapping": {
+    "enabled": true,
+    "gamma": 2.5
+  }
+}

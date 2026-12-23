@@ -1,0 +1,16 @@
+# CMake build output
+build/
+CMakeUserPresets.json
+
+# Bundled FFmpeg runtime binaries
+/bin/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.sln.docstates
+
+# IDE
+*.VC.db
+*.VC.opendb
