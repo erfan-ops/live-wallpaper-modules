@@ -1,6 +1,5 @@
 #include <application.hpp>
 
-#include <algorithm>
 #include <chrono>
 #include <thread>
 

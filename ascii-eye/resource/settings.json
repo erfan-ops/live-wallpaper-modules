@@ -1,19 +1,19 @@
 {
-  "fps": 120,
-  "vsync": false,
   "ascii": {
-    "enabled": true,
-    "matching-mode": "squared-error",
-    "matching-resolution": 10,
-    "cell-width": 12,
-    "cell-height": 20,
-    "contrast": 1.15,
-    "brightness": 0.04,
-    "color-intensity": 1.0,
-    "glyph-threshold": 0.1,
-    "glyph-gain": 1.85,
-    "sample-count": 9,
     "background-color": [0, 0, 0, 1],
-    "character-ramp": "standard"
-  }
+    "brightness": 0.16,
+    "cell-height": 18,
+    "cell-width": 12,
+    "character-ramp": "standard",
+    "color-intensity": 1,
+    "contrast": 1.2,
+    "enabled": true,
+    "glyph-gain": 2,
+    "glyph-threshold": 0.11,
+    "matching-mode": "squared-error",
+    "matching-resolution": 8,
+    "sample-count": 9
+  },
+  "fps": 120,
+  "vsync": true
 }
