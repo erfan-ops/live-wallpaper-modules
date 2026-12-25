@@ -16,6 +16,10 @@ set(SHADER_FILES
     ${CMAKE_SOURCE_DIR}/shaders/ascii_target.frag
     ${CMAKE_SOURCE_DIR}/shaders/ascii_template.frag
     ${CMAKE_SOURCE_DIR}/shaders/ascii_select.frag
+    ${CMAKE_SOURCE_DIR}/shaders/bloom_bright.frag
+    ${CMAKE_SOURCE_DIR}/shaders/bloom_downsample.frag
+    ${CMAKE_SOURCE_DIR}/shaders/bloom_blur.frag
+    ${CMAKE_SOURCE_DIR}/shaders/bloom_composite.frag
 )
 
 set(GENERATED_SHADER_HEADER
@@ -63,6 +67,7 @@ set(APP_SOURCES
     src/application.cpp
     src/renderer.cpp
     src/ascii_renderer.cpp
+    src/bloom_renderer.cpp
     src/glyph_atlas.cpp
     src/raii.cpp
     src/stb_image.cpp

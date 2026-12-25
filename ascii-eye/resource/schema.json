@@ -87,5 +87,40 @@
         "reverse-standard"
       ]
     }
+  },
+  "bloom": {
+    "enabled": {
+      "type": "bool"
+    },
+    "threshold": {
+      "type": "float",
+      "min": 0,
+      "max": 1.0,
+      "step": 0.01
+    },
+    "soft-threshold": {
+      "type": "float",
+      "min": 0,
+      "max": 1.0,
+      "step": 0.01
+    },
+    "intensity": {
+      "type": "float",
+      "min": 0,
+      "max": 2.0,
+      "step": 0.05
+    },
+    "radius": {
+      "type": "int",
+      "min": 1,
+      "max": 16,
+      "step": 1
+    },
+    "downsample": {
+      "type": "int",
+      "min": 2,
+      "max": 8,
+      "step": 1
+    }
   }
 }

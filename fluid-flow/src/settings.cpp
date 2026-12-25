@@ -80,7 +80,6 @@ std::array<float, 4> getColor(const nlohmann::json& obj, const char* key,
             }
         }
     }
-    result[3] = 1.0f; // background is always drawn opaque in the original
     return result;
 }
 

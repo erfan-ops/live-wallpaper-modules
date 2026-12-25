@@ -3,6 +3,7 @@
 #include <shader_utils.hpp>
 #include <shaders.hpp>
 
+#include <memory>
 #include <stdexcept>
 #include <vector>
 
@@ -58,6 +59,10 @@ Renderer::Renderer(
     glDisable(GL_CULL_FACE);
     glDisable(GL_SCISSOR_TEST);
     glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+
+    if (settings_.bloom.enabled) {
+        bloom_ = std::make_unique<BloomRenderer>(settings_, quadVao_.id());
+    }
 }
 
 void Renderer::render(
@@ -85,11 +90,20 @@ void Renderer::render(
         quadVao_.bind();
         glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
 
-        ascii_.render(width, height);
+        const GLuint outputFramebuffer = bloom_
+            ? bloom_->prepareBaseTarget(width, height)
+            : 0U;
+        ascii_.render(width, height, outputFramebuffer);
+        if (bloom_) {
+            bloom_->render(width, height);
+        }
         return;
     }
 
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    const GLuint outputFramebuffer = bloom_
+        ? bloom_->prepareBaseTarget(width, height)
+        : 0U;
+    glBindFramebuffer(GL_FRAMEBUFFER, outputFramebuffer);
     glViewport(0, 0, width, height);
     glUseProgram(eyeProgram_.id());
     glUniform2f(
@@ -102,4 +116,8 @@ void Renderer::render(
 
     quadVao_.bind();
     glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+
+    if (bloom_) {
+        bloom_->render(width, height);
+    }
 }

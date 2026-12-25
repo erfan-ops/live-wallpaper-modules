@@ -12,6 +12,8 @@ pipeline.
 - Mouse-tracking gaze using the desktop cursor position.
 - GPU-only ASCII post-processing with squared-error, weighted-error,
   correlation, and legacy brightness matching modes.
+- Configurable GPU bloom post-process with soft bright-pass extraction,
+  downsampled separable Gaussian blur, and alpha-preserving composition.
 - Cached glyph thumbnails, lazily allocated FBOs, and framebuffer resize
   handling.
 - JSON-driven settings and schema for the Animura settings panel.
@@ -55,12 +57,31 @@ ascii_target.frag -> R8 per-cell luminance target
 ascii_select.frag -> RGBA32F cell selection (average color + glyph index)
                  |
                  v
-ascii.frag -> final framebuffer / display
+ascii.frag -> final image
+                 |
+                 +-- bloom disabled --> final framebuffer (bypassed)
+                 |
+                 +-- bloom enabled --> RGBA8 base target
+                                           |
+                                           v
+                                   bloom_bright.frag -> RGBA16F bright target
+                                           |
+                                           v
+                                   bloom_downsample.frag -> reduced RGBA16F target
+                                           |
+                                           v
+                                   bloom_blur.frag (H / V ping-pong)
+                                           |
+                                           v
+                                   bloom_composite.frag -> final framebuffer
 ```
 
 The eye shader remains responsible for the 3D eye scene. The ASCII renderer
-only consumes the rendered eye texture and writes the final output. No CPU
-readbacks or per-frame CPU image processing are used.
+only consumes the rendered eye texture and writes the final output. The bloom
+stage consumes that final image only when enabled; when disabled, its shaders,
+render targets, and passes are not created or executed. With ASCII disabled,
+the raw eye output takes the same optional bloom stage. No CPU readbacks or
+per-frame CPU image processing are used.
 
 ## Settings
 
@@ -82,8 +103,14 @@ described by `schema.json` under the `ascii` group.
 | `ascii.glyph-threshold` | `0.10` | Black cutoff used by the brightness target. |
 | `ascii.glyph-gain` | `1.85` | Output brightness multiplier for glyph color. |
 | `ascii.sample-count` | `9` | Center-color sample count in brightness mode (1-16). |
-| `ascii.background-color` | `[0, 0, 0, 1]` | RGB(A) background composited behind glyphs. |
+| `ascii.background-color` | `[0, 0, 0, 1]` | RGBA background composited behind glyphs; set alpha below `1` for transparency. |
 | `ascii.character-ramp` | `"standard"` | Brightness-mode ramp preset: `standard`, `classic`, `sparse`, or `reverse-standard`. |
+| `bloom.enabled` | `true` | Enable or disable the final-image bloom pass. |
+| `bloom.threshold` | `0.8` | Luminance threshold for bright-pass extraction. |
+| `bloom.soft-threshold` | `0.5` | Luminance width of the soft bright-pass transition below the threshold. |
+| `bloom.intensity` | `0.7` | Strength of the composited glow. |
+| `bloom.radius` | `5` | Gaussian blur radius in downsampled bloom pixels (1-16). |
+| `bloom.downsample` | `4` | Bloom processing downsampling factor (2-8). |
 
 ## Module ABI
 

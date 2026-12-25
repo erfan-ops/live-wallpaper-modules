@@ -96,6 +96,7 @@ void Settings::loadFromJson(const nlohmann::json& j) {
     vsync = false;
     timeScale = 3.0f;
     ascii = AsciiSettings{};
+    bloom = BloomSettings{};
 
     targetFPS = readValue<float>(j, "fps", targetFPS);
     vsync = readValue<bool>(j, "vsync", vsync);
@@ -151,5 +152,19 @@ void Settings::loadFromJson(const nlohmann::json& j) {
                 color.size() == 4 ? color.at(3).get<float>() : 1.0f
             };
         }
+    }
+
+    if (j.contains("bloom") && j["bloom"].is_object()) {
+        const auto& jb = j["bloom"];
+        bloom.enabled = readValue<bool>(jb, "enabled", bloom.enabled);
+        bloom.threshold = readValue<float>(jb, "threshold", bloom.threshold);
+        bloom.softThreshold = readValue<float>(
+            jb,
+            "soft-threshold",
+            bloom.softThreshold
+        );
+        bloom.intensity = readValue<float>(jb, "intensity", bloom.intensity);
+        bloom.radius = readValue<int>(jb, "radius", bloom.radius);
+        bloom.downsample = readValue<int>(jb, "downsample", bloom.downsample);
     }
 }

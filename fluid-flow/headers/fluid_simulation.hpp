@@ -129,7 +129,7 @@ private:
     void step(float dt);
     void render();
 
-    void drawColor(const Framebuffer* target, float r, float g, float b);
+    void drawColor(const Framebuffer* target, float r, float g, float b, float a);
     void drawDisplay(const Framebuffer* target);
     void applyBloom(const Framebuffer& source, Framebuffer& destination);
     void applySunrays(const Framebuffer& source, Framebuffer& mask,

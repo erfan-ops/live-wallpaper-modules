@@ -18,7 +18,7 @@ public:
     AsciiRenderer& operator=(const AsciiRenderer&) = delete;
 
     void prepareEyePass(int width, int height);
-    void render(int width, int height);
+    void render(int width, int height, GLuint outputFramebuffer = 0U);
 
 private:
     struct RenderTarget {

@@ -51,4 +51,13 @@ public:
         std::string characterRamp = " .`-:+*_=|/\\(){}[]&%#@";
         float glyphGain = 1.85f;
     } ascii;
+
+    struct BloomSettings {
+        bool enabled = true;
+        float threshold = 0.8f;
+        float softThreshold = 0.5f;
+        float intensity = 0.7f;
+        int radius = 5;
+        int downsample = 4;
+    } bloom;
 };

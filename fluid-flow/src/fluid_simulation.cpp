@@ -561,7 +561,7 @@ void FluidSimulation::render() {
         glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
         glEnable(GL_BLEND);
         drawColor(nullptr, settings_.backColor[0], settings_.backColor[1],
-                  settings_.backColor[2]);
+                  settings_.backColor[2], settings_.backColor[3]);
     } else {
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
         glViewport(0, 0, screenWidth_, screenHeight_);
@@ -575,9 +575,9 @@ void FluidSimulation::render() {
     glDisable(GL_BLEND);
 }
 
-void FluidSimulation::drawColor(const Framebuffer* target, float r, float g, float b) {
+void FluidSimulation::drawColor(const Framebuffer* target, float r, float g, float b, float a) {
     colorProgram_.bind();
-    glUniform4f(colorProgram_.uniform("color"), r, g, b, 1.0f);
+    glUniform4f(colorProgram_.uniform("color"), r, g, b, a);
     blit(target);
 }
 

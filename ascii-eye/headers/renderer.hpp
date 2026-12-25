@@ -1,9 +1,12 @@
 #pragma once
 
+#include <memory>
+
 #include <glad/glad.h>
 
 #include <settings.hpp>
 #include <ascii_renderer.hpp>
+#include <bloom_renderer.hpp>
 #include <raii.hpp>
 
 
@@ -32,4 +35,5 @@ private:
     GLint eyeTimeLocation_{-1};
 
     AsciiRenderer ascii_;
+    std::unique_ptr<BloomRenderer> bloom_;
 };

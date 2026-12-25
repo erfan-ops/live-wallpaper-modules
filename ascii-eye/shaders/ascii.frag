@@ -39,7 +39,7 @@ uniform float u_brightness;
 uniform float u_color_intensity;
 uniform float u_glyph_threshold;
 uniform float u_glyph_gain;
-uniform vec3 u_background_color;
+uniform vec4 u_background_color;
 uniform vec2 u_atlas_texel;
 uniform vec4 u_glyph_crop;
 uniform int u_character_count;
@@ -178,11 +178,11 @@ void main() {
         0.0,
         1.0
     );
-    vec3 final_color = mix(
+    vec4 final_color = mix(
         u_background_color,
-        glyph_color,
+        vec4(glyph_color, 1.0),
         glyph_mask
     );
 
-    frag_color = vec4(final_color, 1.0);
+    frag_color = final_color;
 }

@@ -449,11 +449,12 @@ AsciiRenderer::ConfigState AsciiRenderer::applyConfig(
     glUniform1f(finalUniforms_.colorIntensity, colorIntensity);
     glUniform1f(finalUniforms_.glyphThreshold, config.glyphThreshold);
     glUniform1f(finalUniforms_.glyphGain, glyphGain);
-    glUniform3f(
+    glUniform4f(
         finalUniforms_.backgroundColor,
         config.backgroundColor[0],
         config.backgroundColor[1],
-        config.backgroundColor[2]
+        config.backgroundColor[2],
+        config.backgroundColor[3]
     );
 
     glUseProgram(targetProgram_.id());
@@ -485,7 +486,11 @@ void AsciiRenderer::prepareEyePass(const int width, const int height) {
     glViewport(0, 0, width, height);
 }
 
-void AsciiRenderer::render(const int width, const int height) {
+void AsciiRenderer::render(
+    const int width,
+    const int height,
+    const GLuint outputFramebuffer
+) {
     if (width <= 0 || height <= 0) {
         return;
     }
@@ -528,7 +533,7 @@ void AsciiRenderer::render(const int width, const int height) {
         drawQuad();
     }
 
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    glBindFramebuffer(GL_FRAMEBUFFER, outputFramebuffer);
     glViewport(0, 0, width, height);
     glUseProgram(finalProgram_.id());
     bindTexture(0, eyeTarget_.texture.id());
